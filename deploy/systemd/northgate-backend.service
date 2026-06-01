@@ -1,0 +1,15 @@
+[Unit]
+Description=NorthGate Workforce Django Backend
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/northgate-workforce/backend
+EnvironmentFile=/opt/northgate-workforce/backend/.env
+ExecStart=/opt/northgate-workforce/backend/.venv/bin/gunicorn northgate_backend.config.wsgi:application -c /opt/northgate-workforce/backend/deploy/gunicorn.conf.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

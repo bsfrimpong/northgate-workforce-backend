@@ -1,0 +1,15 @@
+[Unit]
+Description=NorthGate Workforce Device Websocket Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/northgate-workforce/backend
+EnvironmentFile=/opt/northgate-workforce/backend/.env
+ExecStart=/opt/northgate-workforce/backend/.venv/bin/python -m northgate_backend.device_service.server
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
